@@ -1,11 +1,17 @@
 import os
 import requests
 import time
+import sqlite3
 
 TOKEN = os.environ["TOKEN"]
 URL = f"https://api.telegram.org/bot{TOKEN}"
 offset = 0
 print("Bot prendido...")
+
+conn = sqlite3.connect("bot.db")
+cur = conn.cursor()
+cur.execute("CREATE TABLE IF NOT EXISTS usuarios (id INTEGER PRIMARY KEY, nombre TEXT)")
+conn.commit()
 
 while True:
     try:
@@ -17,6 +23,9 @@ while True:
             chat_id = msg.get("chat", {}).get("id")
             if not chat_id:
                 continue
+            nombre = msg.get("from", {}).get("first_name", "")
+            cur.execute("INSERT OR IGNORE INTO usuarios (id, nombre) VALUES (?, ?)", (chat_id, nombre))
+            conn.commit()
             if texto == "/start":
                 respuesta = "Hola! soy fiveseven usa /comandos para aprender a usar el bot y sus funciones"
             elif texto == "/ayuda":
