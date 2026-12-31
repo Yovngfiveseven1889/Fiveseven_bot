@@ -40,6 +40,23 @@ while True:
                 respuesta = "Holaaa, todo bien?"
             elif texto == "/id":
                 respuesta = f"Tu ID es: {chat_id}"
+            elif texto.startswith("/dar"):
+                if chat_id != 8835786925:
+                    respuesta = "Solo el dueño puede dar tokens"
+                else:
+                    try:
+                        partes = texto.split()
+                        destino = int(partes[1])
+                        cantidad = int(partes[2])
+                        cur.execute("UPDATE usuarios SET tokens = tokens + ? WHERE id = ?", (cantidad, destino))
+                        conn.commit()
+                        respuesta = f"Le diste {cantidad} tokens a {destino}"
+                    except:
+                        respuesta = "Usá así: /dar ID CANTIDAD"
+            elif texto == "/saldo":
+                cur.execute("SELECT tokens FROM usuarios WHERE id = ?", (chat_id,))
+                fila = cur.fetchone()
+                respuesta = f"Tenés {fila[0] if fila else 0} tokens"
             else:
                 respuesta = f"Me dijiste: {texto}"
             requests.post(f"{URL}/sendMessage", json={"chat_id": chat_id, "text": respuesta})
