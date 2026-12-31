@@ -32,6 +32,8 @@ while True:
                 respuesta = "Comandos: /start /ayuda /hola"
             elif texto == "/hola":
                 respuesta = "Holaaa, todo bien?"
+            elif texto == "/id":
+                respuesta = f"Tu ID es: {chat_id}"
             else:
                 respuesta = f"Me dijiste: {texto}"
             requests.post(f"{URL}/sendMessage", json={"chat_id": chat_id, "text": respuesta})
