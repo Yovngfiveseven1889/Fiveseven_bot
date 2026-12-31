@@ -35,7 +35,8 @@ while True:
             if texto == "/start":
                 respuesta = "Hola! soy fiveseven usa /comandos para aprender a usar el bot y sus funciones"
             elif texto == "/ayuda":
-                respuesta = "Comandos: /start /ayuda /hola"
+
+                respuesta = "Comandos: /start /ayuda /hola /menu"
             elif texto == "/hola":
                 respuesta = "Holaaa, todo bien?"
             elif texto == "/id":
