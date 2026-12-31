@@ -18,7 +18,7 @@ while True:
             if not chat_id:
                 continue
             if texto == "/start":
-                respuesta = "Hola! Soy tu bot. Mandame /ayuda"
+                respuesta = "Hola! soy fiveseven usa /comandos para aprender a usar el bot y sus funciones"
             elif texto == "/ayuda":
                 respuesta = "Comandos: /start /ayuda /hola"
             elif texto == "/hola":
