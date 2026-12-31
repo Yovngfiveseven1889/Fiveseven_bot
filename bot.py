@@ -39,6 +39,20 @@ while True:
                 respuesta = "Comandos: /start /ayuda /hola /menu"
             elif texto == "/hola":
                 respuesta = "Holaaa, todo bien?"
+            elif texto == "/menu":
+                    respuesta = (
+                        "📋 PANEL DE COMANDOS\n\n"
+                        "🔎 BÚSQUEDAS GENERALES\n"
+                        "/dni\n"
+                        "/cuit\n"
+                        "/email\n\n"
+                        "🚗 AUTOMOTORES\n"
+                        "/vehiculo\n\n"
+                        "👤 CUENTA\n"
+                        "/saldo\n"
+                        "/id\n"
+                        "/ayuda"
+                    )
             elif texto == "/id":
                 respuesta = f"Tu ID es: {chat_id}"
             elif texto.startswith("/dar"):
