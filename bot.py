@@ -13,6 +13,12 @@ cur = conn.cursor()
 cur.execute("CREATE TABLE IF NOT EXISTS usuarios (id INTEGER PRIMARY KEY, nombre TEXT)")
 conn.commit()
 
+try:
+    cur.execute("ALTER TABLE usuarios ADD COLUMN tokens INTEGER DEFAULT 0")
+    conn.commit()
+except:
+    pass
+
 while True:
     try:
         r = requests.get(f"{URL}/getUpdates", params={"offset": offset, "timeout": 30}).json()
